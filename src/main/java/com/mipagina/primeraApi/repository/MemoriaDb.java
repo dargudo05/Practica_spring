@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import org.springframework.stereotype.Component;
 
@@ -17,16 +16,18 @@ public class MemoriaDb<K, V> {
         tabla.put(llave, valor);
     }
 
-    public Optional<V> buscarPorTipo(K llave) {
-        return Optional.ofNullable(tabla.get(llave));
+    public V buscarPorId(K llave) {
+        return tabla.get(llave);
     }
 
     public List<V> obtenerTodos() {
         return new ArrayList<>(tabla.values());
     }
 
-    public void eliminar(K llave) {
+    public boolean eliminar(K llave) {
+        if (tabla.get(llave) == null) return false;
         tabla.remove(llave);
+        return true;
     }
 
     public boolean existe(K llave) {
